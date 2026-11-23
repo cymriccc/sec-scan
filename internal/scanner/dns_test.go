@@ -70,3 +70,27 @@ func TestAuditDNS(t *testing.T) {
 		t.Errorf("expected github.com to have both SPF and DMARC records, got: %+v", res)
 	}
 }
+
+func TestEvaluateCNAME_DanglingTakeoverRisk(t *testing.T) {
+	res := &DNSCheckResult{Domain: "docs.example.com"}
+	EvaluateCNAME(res, "unclaimed-app.herokuapp.com.", false)
+
+	if !res.DanglingCNAME {
+		t.Fatalf("expected DanglingCNAME to be true for unresolvable Heroku CNAME")
+	}
+	if res.TakeoverProvider != "Heroku" {
+		t.Fatalf("expected TakeoverProvider 'Heroku', got %q", res.TakeoverProvider)
+	}
+}
+
+func TestEvaluateCNAME_ActiveTargetSafe(t *testing.T) {
+	res := &DNSCheckResult{Domain: "blog.example.com"}
+	EvaluateCNAME(res, "my-site.vercel.app.", true)
+
+	if res.DanglingCNAME {
+		t.Fatalf("expected DanglingCNAME to be false when target resolves cleanly")
+	}
+	if res.TakeoverProvider != "Vercel" {
+		t.Fatalf("expected TakeoverProvider 'Vercel', got %q", res.TakeoverProvider)
+	}
+}

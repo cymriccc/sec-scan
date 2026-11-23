@@ -108,6 +108,12 @@ func PrintDNSReport(dns *DNSCheckResult) {
 	} else {
 		fmt.Printf("%s[FAIL]%s DMARC Record                : MISSING (Recommended: v=DMARC1; p=reject;)\n", ColorRed, ColorReset)
 	}
+
+	if dns.DanglingCNAME {
+		fmt.Printf("[FAIL] %-26s : Dangling CNAME -> %s (%s takeover risk)\n", "Subdomain Takeover", dns.CNAMERecord, dns.TakeoverProvider)
+	} else if dns.CNAMERecord != "" {
+		fmt.Printf("[PASS] %-26s : %s\n", "CNAME Record", dns.CNAMERecord)
+	}
 }
 
 // PrintSummary outputs the overall posture score and grade
