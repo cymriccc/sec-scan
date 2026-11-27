@@ -19,3 +19,7 @@ Instead, report vulnerabilities privately through **GitHub Security Advisories**
 - Your Go version and operating system details.
 
 Reports are acknowledged within 48 hours, with coordinated fixes prioritized ahead of public disclosure.
+
+## Safe Usage Disclaimer
+
+`sec-scan` performs non-destructive HTTP/TLS/DNS checks, but you should only run scans against domains and infrastructure you own or have explicit authorization to audit.
