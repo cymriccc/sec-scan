@@ -114,6 +114,16 @@ make install
 go build -o sec-scan.exe ./cmd/sec-scan
 ```
 
+### Running Tests
+
+```bash
+# Run unit tests with race detection (Linux / macOS)
+make test
+
+# Run unit tests directly via Go CLI
+go test -v ./...
+```
+
 ## 🚀 Usage
 
 ### Single Target Scan
@@ -204,16 +214,20 @@ sec-scan/
 ├── internal/
 │   ├── scanner/             # Core Auditing Engines & CLI Output
 │   │   ├── headers.go       # HTTP Security Header Auditor
+│   │   ├── headers_test.go  # Header Auditor Unit Tests
 │   │   ├── tls.go           # SSL/TLS Certificate Inspector
 │   │   ├── cors.go          # CORS Misconfiguration Auditor
+│   │   ├── cors_test.go     # CORS Auditor Unit Tests
 │   │   ├── cookies.go       # Set-Cookie Security Auditor
 │   │   ├── cookies_test.go  # Cookie Auditor Unit Tests
 │   │   ├── dns.go           # DNS SPF & DMARC Record Auditor
 │   │   ├── dns_test.go      # DNS Auditor Unit Tests
 │   │   ├── info.go          # Technology Leak Detector
+│   │   ├── info_test.go     # Technology Leak Unit Tests
 │   │   ├── probes.go        # Sensitive Endpoint & Asset Probe
 │   │   ├── remediation.go   # Security Fix & Remediation Guides
 │   │   ├── risk.go          # Security Score & Risk Calculator
+│   │   ├── risk_test.go     # Risk Engine Unit Tests
 │   │   ├── concurrent.go    # Batch Worker Pool Scanner
 │   │   └── printer.go       # Modular ANSI Terminal Color Renderer
 │   └── report/              # Report Generators
@@ -232,7 +246,7 @@ sec-scan/
 ## 🗺️ Roadmap
 
 - [ ] **Subdomain Takeover Auditor**: Detect dangling `CNAME` records pointing to unclaimed cloud services (GitHub Pages, Vercel, Netlify, AWS S3, Heroku).
-- [ ] **Risk Engine Unit Tests**: Expand `internal/scanner/risk_test.go` coverage for grade boundaries and edge-case deductions.
+- [x] **Risk Engine Unit Tests**: Expand `internal/scanner/risk_test.go` coverage for grade boundaries and edge-case deductions.
 - [ ] **HTTP/3 & QUIC Detection**: Identify `Alt-Svc` HTTP/3 advertisements during header and TLS inspection.
 
 ## 📝 License
